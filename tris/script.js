@@ -3,6 +3,7 @@
     brushRadius: 20,
     unlockThresholdPercent: 50,
     checkRevealIntervalMs: 300,
+    feedbackVisibleMs: 1500,
     sampleStepPx: 4,
   };
 
@@ -33,6 +34,7 @@
   let lastPoint = null;
   let unlocked = false;
   let lastRevealCheck = 0;
+  let feedbackTimeoutId = null;
 
   function pointInScratchArea(point) {
     return (
@@ -128,6 +130,10 @@
 
     drawScratchLayer();
     unlocked = false;
+    if (feedbackTimeoutId) {
+      clearTimeout(feedbackTimeoutId);
+      feedbackTimeoutId = null;
+    }
     feedback.classList.remove("is-visible");
   }
 
@@ -197,6 +203,10 @@
     if (getScratchedPercentInArea() >= config.unlockThresholdPercent) {
       unlocked = true;
       feedback.classList.add("is-visible");
+      feedbackTimeoutId = window.setTimeout(() => {
+        feedback.classList.remove("is-visible");
+        feedbackTimeoutId = null;
+      }, config.feedbackVisibleMs);
     }
   }
 
