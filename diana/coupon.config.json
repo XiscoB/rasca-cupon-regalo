@@ -1,0 +1,9 @@
+{
+  "mode": "link",
+  "linkUrl": "https://duckduckgo.com",
+  "linkText": "Abrir enlace",
+  "openInNewTab": false,
+  "revealThresholdPercent": 45,
+  "completeThresholdPercent": 98,
+  "progressMessage": "Sigue rascando para conseguir tu enlace"
+}

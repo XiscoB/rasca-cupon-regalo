@@ -1,94 +1,114 @@
 # Rasca Cupón (Web)
 
-Proyecto web ligero en vanilla JavaScript para revelar un cupón PNG con un efecto de rascado compatible con móvil y escritorio.
+Proyecto web en JavaScript vanilla para cupones tipo rasca con soporte móvil/escritorio.
 
-## Qué hace
+Ahora incluye dos modos de experiencia:
 
-- Carga `cupon.png` como contenido base.
-- Dibuja encima una capa tipo rasca en `<canvas>`.
-- Permite rascar con pointer events (móvil y ratón).
-- El borrado usa `globalCompositeOperation = 'destination-out'`.
-- Limita el rascado a una zona concreta del cupón.
-- Muestra un mensaje de feedback cuando se descubre más del 50% de la zona.
+- `simple`: comportamiento clásico con mensaje de sorpresa.
+- `link`: primero muestra un mensaje de progreso y, al completar el rascado, desbloquea un enlace.
 
-## Estructura
+## Estructura del proyecto
+
+El repositorio tiene una variante en raíz y variantes por carpeta:
 
 - `index.html`
 - `style.css`
 - `script.js`
-- `cupon.png` (asset existente, no incluido aquí)
+- `coupon.config.js`
+- `coupon.config.json` (opcional)
+- `cupon.png`
+- `diana/`, `gogo/`, `maica/`, `tris/` con la misma estructura.
 
-## Uso local
+## Qué hace
 
-1. Asegura que `cupon.png` está en la raíz del proyecto.
-2. Abre `index.html` en el navegador.
-3. Rasca sobre la franja gris para revelar el mensaje del cupón.
+- Carga `cupon.png` como base del cupón.
+- Dibuja una capa rascable en `<canvas>`.
+- Permite rascar con `Pointer Events` (touch + ratón).
+- Borra con `globalCompositeOperation = "destination-out"`.
+- Escala el área de rascado según `naturalWidth`/`naturalHeight` de la imagen.
+- Muestra feedback dinámico debajo del cupón (sin bloquear interacción).
 
-## Subir a GitHub
+## Modos de cupón
 
-1. Crea un repositorio nuevo en GitHub.
-2. Sube estos archivos a la rama `main`:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-   - `README.md`
-   - `cupon.png`
+### Modo `simple`
 
-Ejemplo rápido con Git:
+- Al superar `revealThresholdPercent`, muestra el mensaje de sorpresa.
 
-```bash
-git init
-git add .
-git commit -m "feat: scratch coupon web"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
-git push -u origin main
-```
+### Modo `link`
 
-## Activar GitHub Pages
+- Al superar `revealThresholdPercent`, muestra: `Sigue rascando para conseguir tu enlace`.
+- Al superar `completeThresholdPercent`, muestra el enlace final.
 
-1. En GitHub, abre tu repositorio.
-2. Ve a **Settings** > **Pages**.
-3. En **Build and deployment**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` y carpeta `/ (root)`
-4. Guarda y espera unos segundos.
-5. GitHub mostrará la URL pública de tu página.
+## Configuración por carpeta
 
-## Cambiar la imagen del cupón
+Cada carpeta puede tener su propia configuración.
 
-- Sustituye el archivo `cupon.png` por otra imagen PNG con el mismo nombre en la raíz.
-- Si quieres otro nombre, cambia `src="cupon.png"` en `index.html`.
+### 1) `coupon.config.js` (recomendado para uso local)
 
-## Ajustar zona y pincel de rascado
-
-En `script.js`, modifica:
+Define `window.COUPON_CONFIG`:
 
 ```js
-const config = {
-  brushRadius: 20,
-  unlockThresholdPercent: 50,
-  checkRevealIntervalMs: 300,
-  sampleStepPx: 4,
-};
-
-const scratchArea = {
-  x: 150,
-  y: 150,
-  width: 500,
-  height: 120,
+window.COUPON_CONFIG = {
+  mode: "link",
+  linkUrl: "https://duckduckgo.com",
+  linkText: "Abrir enlace",
+  openInNewTab: false,
+  revealThresholdPercent: 50,
+  completeThresholdPercent: 98,
+  progressMessage: "Sigue rascando para conseguir tu enlace",
 };
 ```
 
-- `scratchArea`: zona base en coordenadas de la imagen original.
-- `brushRadius`: radio del pincel en px (recomendado: 18-28).
-- `unlockThresholdPercent`: porcentaje de la zona rascada para mostrar el mensaje.
-- `sampleStepPx`: precisión del cálculo del área borrada (más bajo = más preciso, más costo).
+### 2) `coupon.config.json` (opcional, útil en entorno servido)
 
-## Notas técnicas
+```json
+{
+  "mode": "simple",
+  "revealThresholdPercent": 50,
+  "completeThresholdPercent": 98
+}
+```
 
-- Mobile-first y preparado para pantallas táctiles.
-- Soporte de `devicePixelRatio` para evitar borrosidad.
-- La zona de rascado se escala en responsive según `naturalWidth`/`naturalHeight`.
-- Usa `Pointer Events` para interacción táctil y ratón.
-- No usa librerías externas.
+### Prioridad de carga
+
+- En `file://` (abriendo HTML directo): usa `coupon.config.js`.
+- En `http/https`: intenta `coupon.config.json`; si falla, usa `coupon.config.js`.
+- Si no hay configuración válida: usa defaults de modo `simple`.
+
+## Parámetros disponibles
+
+Estos campos se pueden definir en config:
+
+- `mode`: `"simple"` o `"link"`.
+- `brushRadius`: radio del pincel (actual por defecto: `40`).
+- `revealThresholdPercent`: umbral de primer mensaje.
+- `completeThresholdPercent`: umbral para enlace final (modo `link`).
+- `checkRevealIntervalMs`: intervalo de comprobación.
+- `feedbackVisibleMs`: duración del mensaje en modo `simple`.
+- `sampleStepPx`: paso de muestreo para cálculo de área borrada.
+- `simpleMessage`: texto del modo simple.
+- `progressMessage`: texto intermedio del modo link.
+- `linkText`: texto del enlace final.
+- `linkUrl`: URL de destino (se normaliza con `https://` si no tiene esquema).
+- `openInNewTab`: abrir enlace en nueva pestaña (`true`/`false`).
+
+## Uso local rápido
+
+1. Entra a la carpeta del cupón que quieras (`diana/`, `gogo/`, etc.).
+2. Ajusta `coupon.config.js` de esa carpeta.
+3. Abre su `index.html` en el navegador.
+4. Rasca el cupón y verifica el flujo.
+
+## Notas de estilo e interacción
+
+- El bloque de feedback se muestra debajo del cupón para no interferir con el rascado.
+- El enlace desbloqueado es clicable cuando aparece.
+- El área rascable por defecto cubre toda la imagen (`scratchArea` completo).
+
+## Publicación
+
+Puedes publicar en GitHub Pages como sitio estático.
+
+1. Sube los archivos al repo (`main`).
+2. Ve a **Settings > Pages**.
+3. Selecciona **Deploy from a branch** y carpeta raíz.

@@ -19,12 +19,17 @@
           draggable="false"
         />
         <canvas id="scratch" aria-label="Capa para rascar"></canvas>
-        <div id="feedback" class="feedback" role="status" aria-live="polite">
-          🎉 ¡Sorpresa desbloqueada!
-        </div>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite">
+        <span id="feedbackText">🎉 ¡Sorpresa desbloqueada!</span>
+        <a id="feedbackLink" class="feedback-link" href="#" hidden>
+          Ir a tu enlace
+        </a>
       </div>
     </main>
 
+    <script src="coupon.config.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
