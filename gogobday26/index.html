@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rasca y Gana</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="title">Tu cupón sorpresa</h1>
+      <p class="subtitle">Rasca la zona marcada para descubrir tu premio.</p>
+
+      <div class="container" aria-label="Cupón rascable">
+        <img
+          src="cupon.png"
+          id="coupon"
+          alt="Cupón de regalo"
+          draggable="false"
+        />
+        <canvas id="scratch" aria-label="Capa para rascar"></canvas>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite">
+        <span id="feedbackText">🎉 ¡Sorpresa desbloqueada!</span>
+        <a id="feedbackLink" class="feedback-link" href="#" hidden>
+          Ir a tu enlace
+        </a>
+      </div>
+    </main>
+
+    <script src="coupon.config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -17,7 +17,7 @@ El repositorio tiene una variante en raíz y variantes por carpeta:
 - `coupon.config.js`
 - `coupon.config.json` (opcional)
 - `cupon.png`
-- `diana/`, `gogo/`, `maica/`, `tris/` con la misma estructura.
+- `diana/`, `gogo/`, `gogobday26/`, `maica/`, `tris/` con la misma estructura.
 
 ## Qué hace
 
